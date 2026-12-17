@@ -1,8 +1,15 @@
 from rest_framework import status
+from rest_framework.exceptions import APIException
 from rest_framework.response import Response
 from rest_framework.views import exception_handler
 
 from apps.core.db import is_mongo_write_conflict
+
+
+class CloudinaryUploadError(APIException):
+    status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+    default_code = "cloudinary_upload_failed"
+    default_detail = "Cloudinary could not store the upload. Check the Cloudinary account and try again."
 
 
 def api_exception_handler(exc, context):
