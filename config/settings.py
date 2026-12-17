@@ -125,7 +125,9 @@ STORAGES = {
 }
 if IS_RENDER:
     STORAGES["staticfiles"] = {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"}
-if os.getenv("AWS_STORAGE_BUCKET_NAME"):
+if os.getenv("CLOUDINARY_URL"):
+    STORAGES["default"] = {"BACKEND": "apps.core.storage.CloudinaryStorage"}
+elif os.getenv("AWS_STORAGE_BUCKET_NAME"):
     STORAGES["default"] = {
         "BACKEND": "storages.backends.s3.S3Storage",
         "OPTIONS": {

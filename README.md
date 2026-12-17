@@ -21,3 +21,5 @@ The existing SQLite database remains available for local development when `MONGO
 3. Confirm `/api/v1/site-settings/` returns JSON through the Vercel domain. On Render, open the web service shell and run `python manage.py createsuperuser` to create a production staff account. Sign in at the storefront’s `/login` page.
 
 For persistent catalogue uploads, configure an S3-compatible bucket using `AWS_STORAGE_BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY`, with `AWS_S3_ENDPOINT_URL`, `AWS_S3_REGION_NAME`, and `AWS_S3_CUSTOM_DOMAIN` as appropriate for the provider. Use temporary media on free test instances only. Set the public media hostname in Vercel as `MEDIA_PUBLIC_HOST` before enabling uploads. Use verified catalogue and business details for production.
+
+To use Cloudinary for uploads, set `CLOUDINARY_URL` from the Cloudinary dashboard in Render and redeploy. The storefront already allows images from `res.cloudinary.com`. Upload any missing files again from the admin after switching storage.
